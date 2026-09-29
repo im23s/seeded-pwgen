@@ -6,6 +6,11 @@ import (
 	"strings"
 )
 
+const (
+	minLength = 1
+	maxLength = 4096
+)
+
 var charsetByName = map[string]string{
 	"lower":   "abcdefghijklmnopqrstuvwxyz",
 	"upper":   "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
@@ -24,6 +29,10 @@ func resolveCharset(name string) (string, error) {
 }
 
 func Generate(length int, seed int64, charsetName string) (string, error) {
+	if length < minLength || length > maxLength {
+		return "", errors.New("length must be between 1 and 4096")
+	}
+
 	chars, err := resolveCharset(charsetName)
 	if err != nil {
 		return "", err
